@@ -51,7 +51,8 @@ class UserResource extends Resource
                     Forms\Components\Select::make('role')
                         ->label('Peran (Role)')
                         ->options([
-                            'owner'   => 'Owner / Pemilik (Akses Penuh)',
+                            'owner'   => 'Pemilik Usaha (Akses Penuh & Keuangan)',
+                            'admin'   => 'Admin (Produk, Stok & HPP)',
                             'cashier' => 'Kasir (POS, Dapur & Shift)',
                         ])
                         ->required()
@@ -84,8 +85,16 @@ class UserResource extends Resource
                 Tables\Columns\TextColumn::make('role')
                     ->label('Peran')
                     ->badge()
-                    ->color(fn (string $state): string => $state === 'owner' ? 'primary' : 'info')
-                    ->formatStateUsing(fn (string $state): string => $state === 'owner' ? 'Owner' : 'Kasir'),
+                    ->color(fn (string $state): string => match ($state) {
+                        'owner'   => 'primary',
+                        'admin'   => 'warning',
+                        default   => 'info',
+                    })
+                    ->formatStateUsing(fn (string $state): string => match ($state) {
+                        'owner'   => 'Pemilik Usaha',
+                        'admin'   => 'Admin',
+                        default   => 'Kasir',
+                    }),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Terdaftar')

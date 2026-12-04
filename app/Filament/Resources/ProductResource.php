@@ -32,7 +32,7 @@ class ProductResource extends Resource
 
     public static function canAccess(): bool
     {
-        return Auth::user()?->isOwner() ?? true;
+        return Auth::user()?->canManageCatalog() ?? true;
     }
 
     public static function form(Form $form): Form

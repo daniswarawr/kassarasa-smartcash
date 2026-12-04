@@ -24,7 +24,7 @@ class HppCalculator extends Page
 
     public static function canAccess(): bool
     {
-        return Auth::user()?->isOwner() ?? true;
+        return Auth::user()?->canManageCatalog() ?? true;
     }
 
     public ?int $selected_product_id = null;

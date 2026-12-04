@@ -108,7 +108,7 @@
             <div>
                 <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);padding:5px 12px;border-radius:9999px;font-size:11px;font-weight:700;letter-spacing:0.06em;">
                     <span style="width:8px;height:8px;border-radius:9999px;background:#A3C639;display:inline-block;animation:krPulseDot 1.8s infinite;"></span>
-                    OPERASIONAL LIVE • {{ strtoupper($this->isOwner() ? 'OWNER / PEMILIK USAHA' : 'KASIR AKTIF') }}
+                    OPERASIONAL LIVE • {{ $this->getRoleLabel() }}
                 </div>
 
                 <h2 style="margin-top:14px;font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-0.01em;">

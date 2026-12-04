@@ -22,4 +22,16 @@ class OperationalHeroWidget extends Widget
     {
         return Auth::user()?->name ?? 'Pengguna';
     }
+
+    public function getRoleLabel(): string
+    {
+        $user = Auth::user();
+        if ($user?->isOwner()) {
+            return 'PEMILIK USAHA (AKSES PENUH)';
+        }
+        if ($user?->isAdmin()) {
+            return 'ADMIN (PRODUK, STOK & HPP)';
+        }
+        return 'KASIR AKTIF';
+    }
 }

@@ -25,9 +25,19 @@ class User extends Authenticatable implements FilamentUser
         return ($this->role ?? 'owner') === 'owner';
     }
 
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
     public function isCashier(): bool
     {
         return $this->role === 'cashier';
+    }
+
+    public function canManageCatalog(): bool
+    {
+        return in_array($this->role ?? 'owner', ['owner', 'admin'], true);
     }
 
     public function cashierShifts(): HasMany

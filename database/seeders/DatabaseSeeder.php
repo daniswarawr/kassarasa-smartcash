@@ -17,22 +17,22 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Owner, Pemilik Usaha & Kasir users
-        User::updateOrCreate(
-            ['email' => 'admin@kasirdigital.com'],
-            [
-                'name'     => 'Admin Kassarasa (SmartCash)',
-                'role'     => 'owner',
-                'password' => Hash::make('admin123'),
-            ]
-        );
-
+        // Pemilik Usaha, Admin & Kasir users
         User::updateOrCreate(
             ['email' => 'pemilik@kassarasa.com'],
             [
                 'name'     => 'Pemilik Usaha Kassarasa',
                 'role'     => 'owner',
                 'password' => Hash::make('pemilik123'),
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'admin@kasirdigital.com'],
+            [
+                'name'     => 'Admin Kassarasa (SmartCash)',
+                'role'     => 'admin',
+                'password' => Hash::make('admin123'),
             ]
         );
 
